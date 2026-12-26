@@ -10,24 +10,30 @@
       "types": "./src/index.ts"
     }
   },
-  "scripts": {
-    "lint": "eslint --fix src/**",
-    "test": "vitest run"
-  },
   "types": "./src/index.ts",
-  "devDependencies": {
-    "@types/node": "^20.11.16",
-    "rimraf": "^5.0.5",
-    "tsup": "^8.0.1",
-    "type-fest": "^4.10.2",
-    "typescript": "^5.3.3"
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
   },
-  "optionalDependencies": {
-    "vitest": "^1.2.2"
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "type-fest": "^4.38.0",
+    "typescript": "^7.1.2",
+    "vitest": "^4.1.12"
+  },
+  "peerDependencies": {
+    "vitest": ">=1"
+  },
+  "peerDependenciesMeta": {
+    "vitest": {
+      "optional": true
+    }
   },
   "publishConfig": {
-    "access": "public",
-    "registry": "https://registry.npmjs.org/"
+    "access": "public"
   },
   "homepage": "https://dev.rxliuli.com/en/dev/test",
   "repository": {

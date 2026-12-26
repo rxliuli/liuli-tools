@@ -9,14 +9,14 @@ pnpm create liuli
 
 Currently supported types are:
 
-*   lib: Create a lib template based on vite/vitest, providing the correct exports configuration and default support for esm.
-*   cli: Create a cli template based on vite/vitest/vite-node, with default support for esm.
+- lib: Create a lib template based on vite/vitest, providing the correct exports configuration and default support for esm.
+- cli: Create a cli template based on vite/vitest/vite-node, with default support for esm.
 
 Planned supported templates:
 
-*   [ ] preact web application
-*   [ ] vscode plugin
-*   [ ] chrome plugin
-*   [ ] nodejs service
-*   [ ] userscript
-*   [ ] electron application
+- [ ] preact web application
+- [ ] vscode plugin
+- [ ] chrome plugin
+- [ ] nodejs service
+- [ ] userscript
+- [ ] electron application

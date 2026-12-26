@@ -4,12 +4,12 @@ Tree-related functions, including tree traversal, mapping, filtering, and reduct
 
 Main features
 
-*   `treeMap`: Mapping
-*   `treeFilter`: Filtering
-*   `treeEach`: Traversal
-*   `treeToList`: Tree to list conversion
-*   `listToTree`: List to tree conversion
-*   `treeReduce`: Reduction
+- `treeMap`: Mapping
+- `treeFilter`: Filtering
+- `treeEach`: Traversal
+- `treeToList`: Tree to list conversion
+- `listToTree`: List to tree conversion
+- `treeReduce`: Reduction
 
 ## Installation
 
@@ -239,10 +239,10 @@ console.log(res)
 
 Here is another code snippet that converts a nested directory of an EPUB into XML. In the callback function, you can access four parameters:
 
-*   `accumulator`: The accumulator, initialized as the third parameter.
-*   `node`: The current node.
-*   `childrenResult`: The merged result of the children nodes.
-*   `path`: The path of the current node.
+- `accumulator`: The accumulator, initialized as the third parameter.
+- `node`: The current node.
+- `childrenResult`: The merged result of the children nodes.
+- `path`: The path of the current node.
 
 ```ts
 import { treeReduce } from '@liuli-util/tree'

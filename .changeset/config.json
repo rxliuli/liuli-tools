@@ -7,8 +7,5 @@
   "access": "restricted",
   "baseBranch": "master",
   "updateInternalDependencies": "patch",
-  "ignore": [
-    "create-lib-template-*",
-    "@liuli-util/website"
-  ]
+  "ignore": ["create-lib-template-*", "@liuli-util/website"]
 }

@@ -1,9 +1,9 @@
 import path from 'node:path'
-import { Plugin } from 'vite'
+import type { Plugin } from 'vite'
 import { merge } from 'lodash-es'
 import { cp, readFile, rm, writeFile } from 'node:fs/promises'
-import { Manifest } from 'webextension-polyfill'
-import { DeepPartial } from 'utility-types'
+import type { Manifest } from 'webextension-polyfill'
+import type { DeepPartial } from 'utility-types'
 
 /**
  * 将构建的 dist/ 目录中的 chrome 插件复制到 dist-firefox 中生成 firefox 插件

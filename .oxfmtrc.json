@@ -1,0 +1,16 @@
+{
+  "semi": false,
+  "singleQuote": true,
+  "printWidth": 120,
+  "trailingComma": "all",
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    "archives/",
+    "examples/",
+    "**/dist/",
+    "**/.vitepress/dist/",
+    "**/.vitepress/cache/",
+    "packages/create-liuli/packages/",
+    "pnpm-lock.yaml"
+  ]
+}

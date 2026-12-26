@@ -1,3 +1,11 @@
 packages:
-  - 'packages/**'
-  - 'packages/**'
+  - packages/*
+
+allowBuilds:
+  esbuild: true
+  fsevents: false
+
+strictPeerDependencies: false
+saveWorkspaceProtocol: rolling
+preferWorkspacePackages: true
+gitChecks: false

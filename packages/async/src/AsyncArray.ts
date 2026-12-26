@@ -11,7 +11,10 @@ enum ActionTypeEnum {
 class Action {
   public static Type = ActionTypeEnum
 
-  constructor(public readonly type: ActionTypeEnum, public readonly args: any[]) {
+  constructor(
+    public readonly type: ActionTypeEnum,
+    public readonly args: any[],
+  ) {
     this.type = type
     this.args = args
   }

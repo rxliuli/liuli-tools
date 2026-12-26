@@ -4,20 +4,20 @@ Everything you need to build a nodejs app/lib with vite, with the simplicity of 
 
 Currently supports the following features:
 
-*   [x] Automatically bundling dependencies based on dependencies
-*   [x] Generate dts type definitions when bundling
-*   [x] Support filling in cjs features such as `__dirname`
-*   [x] Out-of-the-box configuration, but also supports custom configuration
-*   [x] Support bundling as cjs modules - currently supported, but requires modifying vite's configuration
-*   [x] Support for multi-entry builds
-*   [x] Support for bundling dts types
+- [x] Automatically bundling dependencies based on dependencies
+- [x] Generate dts type definitions when bundling
+- [x] Support filling in cjs features such as `__dirname`
+- [x] Out-of-the-box configuration, but also supports custom configuration
+- [x] Support bundling as cjs modules - currently supported, but requires modifying vite's configuration
+- [x] Support for multi-entry builds
+- [x] Support for bundling dts types
 
 Especially useful in the following scenarios
 
-*   lib
-*   cli
-*   nodejs server
-*   vscode plugin
+- lib
+- cli
+- nodejs server
+- vscode plugin
 
 ## Usage
 
@@ -76,7 +76,7 @@ In fact, this lib itself is also built using this plugin!
 
 Vite naturally supports environment variables, but currently includes two types of variables, compile-time and run-time
 
-*   Compile-time environment variables `import.meta.env.*`
-*   Run-time environment variables `process.env.*`
+- Compile-time environment variables `import.meta.env.*`
+- Run-time environment variables `process.env.*`
 
 Compile-time environment variables are replaced with static strings during project compilation and are generally suitable for web applications. Runtime environment variables are suitable for dynamically specifying values during project runtime and are generally used for node applications.

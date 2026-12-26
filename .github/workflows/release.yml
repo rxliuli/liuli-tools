@@ -140,19 +140,15 @@ jobs:
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      - name: Build and test
+      - name: Build, typecheck, and test
         run: |
           pnpm --filter "${{ matrix.package.name }}..." run --if-present build
+          pnpm --filter "${{ matrix.package.name }}" run --if-present typecheck
           pnpm --filter "${{ matrix.package.name }}" run --if-present test
       - name: Publish to npm
-        # Pack with pnpm so workspace:* / workspace:^ protocols are resolved,
-        # then publish the tarball directly with npm 11+ (without setup-node's
-        # registry-url placeholder NODE_AUTH_TOKEN) so OIDC Trusted Publishing works.
-        run: |
-          PACK_DIR="$RUNNER_TEMP/pack-${{ matrix.package.dir }}"
-          mkdir -p "$PACK_DIR"
-          pnpm --dir "packages/${{ matrix.package.dir }}" pack --pack-destination "$PACK_DIR"
-          npm publish "$PACK_DIR"/*.tgz --access public
+        # pnpm 12 performs OIDC Trusted Publishing natively and rewrites
+        # workspace:* / workspace:^ protocols automatically.
+        run: pnpm --filter "${{ matrix.package.name }}" publish --access public --no-git-checks
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
         with:

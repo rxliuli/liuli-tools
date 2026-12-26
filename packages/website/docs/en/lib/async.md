@@ -4,16 +4,16 @@ Library of functions related to asynchronous operations.
 
 Main features
 
-*   `wait`: Wait for a certain amount of time or for a specific condition to be met.
-*   `AsyncArray`: Asynchronous array that supports methods like `map`, `filter`, `reduce`, etc. with asynchronous callbacks, and also supports chaining.
-*   `asyncLimiting`: Limit the concurrent invocations of an asynchronous function.
-*   `once`: Ensure that an asynchronous function is only called once and handle concurrency correctly.
-*   `concatMap`: Equivalent to the [concatMap operator](https://rxjs-cn.github.io/learn-rxjs-operators/operators/transformation/concatmap.html) in RxJS.
-*   `exhaustMap`: Equivalent to the [exhaustMap operator](https://rxjs-cn.github.io/learn-rxjs-operators/operators/transformation/exhaustmap.html) in RxJS.
-*   `mergeMap`: Equivalent to the [mergeMap operator](https://rxjs-cn.github.io/learn-rxjs-operators/operators/transformation/mergemap.html) in RxJS.
-*   `switchMap`: Equivalent to the [switchMap operator](https://rxjs-cn.github.io/learn-rxjs-operators/operators/transformation/switchmap.html) in RxJS.
-*   `debounce`: Previously implemented debounce function, recommended to use lodash-es.
-*   `throttle`: Previously implemented throttle function, recommended to use lodash-es.
+- `wait`: Wait for a certain amount of time or for a specific condition to be met.
+- `AsyncArray`: Asynchronous array that supports methods like `map`, `filter`, `reduce`, etc. with asynchronous callbacks, and also supports chaining.
+- `asyncLimiting`: Limit the concurrent invocations of an asynchronous function.
+- `once`: Ensure that an asynchronous function is only called once and handle concurrency correctly.
+- `concatMap`: Equivalent to the [concatMap operator](https://rxjs-cn.github.io/learn-rxjs-operators/operators/transformation/concatmap.html) in RxJS.
+- `exhaustMap`: Equivalent to the [exhaustMap operator](https://rxjs-cn.github.io/learn-rxjs-operators/operators/transformation/exhaustmap.html) in RxJS.
+- `mergeMap`: Equivalent to the [mergeMap operator](https://rxjs-cn.github.io/learn-rxjs-operators/operators/transformation/mergemap.html) in RxJS.
+- `switchMap`: Equivalent to the [switchMap operator](https://rxjs-cn.github.io/learn-rxjs-operators/operators/transformation/switchmap.html) in RxJS.
+- `debounce`: Previously implemented debounce function, recommended to use lodash-es.
+- `throttle`: Previously implemented throttle function, recommended to use lodash-es.
 
 ## Installation
 
@@ -53,11 +53,11 @@ await wait(async () => (await fetch('https://example.com/ping')).ok)
 
 The implemented array methods are equivalent to the corresponding methods in JavaScript's Array.
 
-*   `reduce`
-*   `map`
-*   `filter`
-*   `flatMap`
-*   `forEach`
+- `reduce`
+- `map`
+- `filter`
+- `flatMap`
+- `forEach`
 
 All methods provide the following two ways of calling:
 

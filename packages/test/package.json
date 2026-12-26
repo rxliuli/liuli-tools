@@ -32,6 +32,7 @@
   "homepage": "https://dev.rxliuli.com/en/dev/test",
   "repository": {
     "type": "git",
-    "url": "https://github.com/rxliuli/liuli-tools/tree/master/packages/markdown-util"
+    "url": "https://github.com/rxliuli/liuli-tools.git",
+    "directory": "packages/test"
   }
 }

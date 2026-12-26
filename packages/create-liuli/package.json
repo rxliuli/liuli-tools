@@ -42,6 +42,7 @@
   "homepage": "https://dev.rxliuli.com/en/lib/create-liuli",
   "repository": {
     "type": "git",
-    "url": "https://github.com/rxliuli/liuli-tools/tree/master/packages/create-liuli"
+    "url": "https://github.com/rxliuli/liuli-tools.git",
+    "directory": "packages/create-liuli"
   }
 }

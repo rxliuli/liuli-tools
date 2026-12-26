@@ -1,0 +1,163 @@
+name: Release
+
+# Publishes updated packages under packages/* to npm whenever their version
+# changes on master, via npm's OIDC Trusted Publishing — no NPM_TOKEN secret to
+# store or rotate.
+#
+# Requires a Trusted Publisher configured on npmjs.com for each package:
+#   - Owner/Repo: rxliuli/liuli-tools
+#   - Workflow filename: release.yml
+#   - Environment name: npm-publish
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'packages/*/package.json'
+  workflow_dispatch:
+    inputs:
+      package:
+        description: 'Package dir (e.g. tree) or name (e.g. @liuli-util/tree) to publish; leave empty to publish all packages whose local version is not yet on npm'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      has_packages: ${{ steps.detect.outputs.has_packages }}
+      matrix: ${{ steps.detect.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+      - name: Detect packages to publish
+        id: detect
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_PACKAGE: ${{ inputs.package }}
+        run: |
+          node <<'EOF'
+          const fs = require('node:fs')
+          const path = require('node:path')
+          const { execFileSync } = require('node:child_process')
+
+          async function main() {
+            const packagesRoot = 'packages'
+            const entries = fs.readdirSync(packagesRoot, { withFileTypes: true })
+            const allPackages = []
+
+            for (const entry of entries) {
+              if (!entry.isDirectory()) continue
+              const pkgPath = path.join(packagesRoot, entry.name, 'package.json')
+              if (!fs.existsSync(pkgPath)) continue
+              const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'))
+              if (pkg.private || !pkg.name || !pkg.version) continue
+              allPackages.push({
+                dir: entry.name,
+                name: pkg.name,
+                version: pkg.version,
+                pkgPath,
+              })
+            }
+
+            let selected = []
+            if (process.env.EVENT_NAME === 'workflow_dispatch') {
+              const target = (process.env.INPUT_PACKAGE || '').trim()
+              if (target) {
+                const match = allPackages.find((p) => p.dir === target || p.name === target)
+                if (!match) {
+                  console.error(`Package not found or private: ${target}`)
+                  process.exit(1)
+                }
+                selected = [match]
+              } else {
+                for (const p of allPackages) {
+                  const url = `https://registry.npmjs.org/${encodeURIComponent(p.name)}/${encodeURIComponent(p.version)}`
+                  const res = await fetch(url)
+                  if (res.status === 404) {
+                    selected.push(p)
+                  } else if (!res.ok) {
+                    console.error(`Unexpected status ${res.status} checking ${url}`)
+                    process.exit(1)
+                  }
+                }
+              }
+            } else {
+              for (const p of allPackages) {
+                let prevVersion = null
+                try {
+                  const prevRaw = execFileSync('git', ['show', `HEAD~1:${p.pkgPath}`], {
+                    encoding: 'utf8',
+                    stdio: ['ignore', 'pipe', 'ignore'],
+                  })
+                  prevVersion = JSON.parse(prevRaw).version ?? null
+                } catch {
+                  prevVersion = null
+                }
+                if (prevVersion !== p.version) {
+                  selected.push(p)
+                }
+              }
+            }
+
+            const matrix = selected.map(({ dir, name, version }) => ({ dir, name, version }))
+            console.log('Detected packages:', JSON.stringify(matrix, null, 2))
+
+            const outputFile = process.env.GITHUB_OUTPUT
+            if (outputFile) {
+              fs.appendFileSync(outputFile, `has_packages=${matrix.length > 0 ? 'true' : 'false'}\n`)
+              fs.appendFileSync(outputFile, `matrix=${JSON.stringify(matrix)}\n`)
+            }
+          }
+
+          main().catch((err) => {
+            console.error(err)
+            process.exit(1)
+          })
+          EOF
+
+  publish:
+    needs: detect
+    if: needs.detect.outputs.has_packages == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm-publish
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJson(needs.detect.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Build and test
+        run: |
+          pnpm --filter "${{ matrix.package.name }}..." run --if-present build
+          pnpm --filter "${{ matrix.package.name }}" run --if-present test
+      - name: Publish to npm
+        # Pack with pnpm so workspace:* / workspace:^ protocols are resolved,
+        # then publish the tarball directly with npm 11+ (without setup-node's
+        # registry-url placeholder NODE_AUTH_TOKEN) so OIDC Trusted Publishing works.
+        run: |
+          PACK_DIR="$RUNNER_TEMP/pack-${{ matrix.package.dir }}"
+          mkdir -p "$PACK_DIR"
+          pnpm --dir "packages/${{ matrix.package.dir }}" pack --pack-destination "$PACK_DIR"
+          npm publish "$PACK_DIR"/*.tgz --access public
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: '${{ matrix.package.name }}@${{ matrix.package.version }}'
+          name: '${{ matrix.package.name }}@${{ matrix.package.version }}'
+          generate_release_notes: true
+          draft: false
+          prerelease: false

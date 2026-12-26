@@ -50,6 +50,7 @@
   "homepage": "https://dev.rxliuli.com/en/dev/vite-plugin-node",
   "repository": {
     "type": "git",
-    "url": "https://github.com/rxliuli/liuli-tools/tree/master/packages/vite-plugin-node"
+    "url": "https://github.com/rxliuli/liuli-tools.git",
+    "directory": "packages/vite-plugin-node"
   }
 }

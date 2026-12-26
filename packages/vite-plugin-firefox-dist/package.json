@@ -39,6 +39,7 @@
   "homepage": "https://dev.rxliuli.com/en/dev/vite-plugin-firefox-dist",
   "repository": {
     "type": "git",
-    "url": "https://github.com/rxliuli/liuli-tools/tree/master/packages/vite-plugin-firefox-dist"
+    "url": "https://github.com/rxliuli/liuli-tools.git",
+    "directory": "packages/vite-plugin-firefox-dist"
   }
 }

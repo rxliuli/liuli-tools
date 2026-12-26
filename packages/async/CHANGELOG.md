@@ -1,5 +1,11 @@
 # @liuli-util/async
 
+## 3.7.1
+
+### Patch Changes
+
+- chore: modernize build toolchain (tsdown), package exports, repository metadata, and npm OIDC publishing
+
 ## 3.7.0
 
 ### Minor Changes

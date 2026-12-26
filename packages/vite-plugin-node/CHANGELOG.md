@@ -1,5 +1,11 @@
 # @liuli-util/vite-plugin-node
 
+## 0.10.1
+
+### Patch Changes
+
+- chore: modernize dependencies, repository metadata, and npm OIDC publishing
+
 ## 0.9.0
 
 ### Minor Changes

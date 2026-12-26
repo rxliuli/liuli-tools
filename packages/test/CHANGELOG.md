@@ -1,5 +1,11 @@
 # @liuli-util/test
 
+## 3.8.1
+
+### Patch Changes
+
+- chore: modernize package metadata, peerDependencies, and npm OIDC publishing
+
 ## 3.8.0
 
 ### Minor Changes

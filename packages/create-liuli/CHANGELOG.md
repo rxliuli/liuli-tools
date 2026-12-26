@@ -1,5 +1,11 @@
 # create-liuli
 
+## 0.9.1
+
+### Patch Changes
+
+- chore: modernize build toolchain (tsdown), repository metadata, and npm OIDC publishing
+
 ## 0.9.0
 
 ### Minor Changes

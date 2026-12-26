@@ -1,5 +1,11 @@
 # @liuli-util/markdown-util
 
+## 0.10.1
+
+### Patch Changes
+
+- chore: modernize build toolchain (tsdown), repository metadata, and npm OIDC publishing
+
 ## 0.9.2
 
 ### Patch Changes

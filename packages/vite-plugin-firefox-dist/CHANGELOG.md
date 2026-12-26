@@ -1,5 +1,11 @@
 # @liuli-util/vite-plugin-firefox-dist
 
+## 0.3.1
+
+### Patch Changes
+
+- chore: modernize build toolchain (tsdown), peerDependencies, repository metadata, and npm OIDC publishing
+
 ## 0.3.0
 
 ### Minor Changes

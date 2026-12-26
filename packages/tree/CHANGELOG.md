@@ -1,5 +1,11 @@
 # @liuli-util/tree
 
+## 3.9.1
+
+### Patch Changes
+
+- fix(tree): preserve recursive return type inference in treeMap (#35)
+
 ## 3.9.0
 
 ### Minor Changes
